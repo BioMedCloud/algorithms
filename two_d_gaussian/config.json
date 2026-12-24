@@ -1,0 +1,103 @@
+{
+  "id": "two_d_gaussian",
+  "params": [
+    {
+      "id": "pixel_size",
+      "required": true,
+      "type": "float",
+      "min": 0.01,
+      "max": 1.0,
+      "description": "Camera pixel size in sample space (microns/pixel)."
+    },
+    {
+      "id": "gain",
+      "required": false,
+      "type": "float",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 100.0,
+      "description": "Camera gain used for converting camera counts to photons."
+    },
+    {
+      "id": "offset",
+      "required": false,
+      "type": "float",
+      "default": 100.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "description": "Camera offset (baseline intensity) subtracted from raw images."
+    },
+    {
+      "id": "psf_sigma",
+      "required": false,
+      "type": "float",
+      "default": 2.0,
+      "min": 0.5,
+      "max": 5.0,
+      "description": "Initial PSF sigma (pixels) for 2D Gaussian fitting."
+    },
+    {
+      "id": "false_positive_rate",
+      "required": false,
+      "type": "float",
+      "default": 1e-9,
+      "min": 1e-12,
+      "max": 0.01,
+      "description": "False positive rate used for emitter detection thresholding."
+    },
+    {
+      "id": "subregion_size",
+      "required": false,
+      "type": "int",
+      "default": 11,
+      "min": 5,
+      "max": 41,
+      "description": "Patch size (pixels) used for cropping and fitting. Typically odd."
+    },
+    {
+      "id": "na",
+      "required": false,
+      "type": "float",
+      "default": 1.35,
+      "min": 0.5,
+      "max": 1.6,
+      "description": "Numerical aperture used by Gain_est (camera calibration)."
+    },
+    {
+      "id": "wavelength",
+      "required": false,
+      "type": "float",
+      "default": 0.635,
+      "min": 0.3,
+      "max": 1.0,
+      "description": "Emission wavelength (microns) used by Gain_est (camera calibration)."
+    },
+    {
+      "id": "amplify_factor",
+      "required": false,
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 100,
+      "description": "Upsampling factor used for SR preview rendering."
+    },
+    {
+      "id": "super_resolution_image_rendering_sigma",
+      "required": false,
+      "type": "float",
+      "default": 2.0,
+      "min": 0.1,
+      "max": 20.0,
+      "description": "Gaussian blur sigma used when rendering the SR preview image."
+    },
+    {
+      "id": "contrast_stretching_percentile",
+      "required": false,
+      "type": "int",
+      "default": 99,
+      "min": 50,
+      "max": 100,
+      "description": "Percentile for contrast stretching in SR preview."
+    }
+  ]
+}

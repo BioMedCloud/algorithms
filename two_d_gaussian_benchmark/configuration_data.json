@@ -1,0 +1,9 @@
+{
+    "psf_sigma": 1,
+    "subregion_size": 11,
+    "intensity_threshold": 25,
+    "distance_threshold": 5,
+    "amplify_factor": 10,
+    "super_resolution_image_rendering_sigma": 0.3,
+    "contrast_stretching_percentile": 99
+  }
