@@ -1,0 +1,10 @@
+# Python packages needed by the ResNet-50 fundus classifier.
+# The default PyPI wheels of torch 2.6.0 for Linux contain CUDA 12.4, like the base image.
+# Don't use an older torch: before 2.6.0, loading a model file is unsafe even with weights_only=True (CVE-2025-32434).
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.8
+pillow==12.1.0

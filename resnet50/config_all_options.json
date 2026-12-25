@@ -1,0 +1,199 @@
+{
+  "id": "resnet50",
+  "params": [
+    {
+      "id": "task",
+      "required": false,
+      "type": "string",
+      "default": "dr_grading",
+      "options": ["dr_grading", "disease_classification"],
+      "description": "dr_grading: ordinal diabetic retinopathy grading. Labels are grades 0-4, or class names containing no/mild/moderate/severe/proliferative (e.g. a 4-class set with Moderate_to_Severe); classes are ordered by severity. disease_classification: any set of fundus disease classes taken from the labels."
+    },
+    {
+      "id": "mode",
+      "required": false,
+      "type": "string",
+      "default": "train",
+      "options": ["train", "predict"],
+      "description": "train: train and evaluate a new model. predict: load model_best.pth from the input folder and predict (and evaluate if labels are present)."
+    },
+    {
+      "id": "multi_label",
+      "required": false,
+      "type": "bool",
+      "default": false,
+      "description": "disease_classification only: one image may carry several diseases (labels.csv with one 0/1 column per disease)."
+    },
+    {
+      "id": "epochs",
+      "required": false,
+      "type": "int",
+      "default": 30,
+      "min": 1,
+      "max": 300,
+      "description": "Maximum number of training epochs."
+    },
+    {
+      "id": "batch_size",
+      "required": false,
+      "type": "int",
+      "default": 16,
+      "min": 1,
+      "max": 512,
+      "description": "Images per batch. Lower it if the GPU runs out of memory."
+    },
+    {
+      "id": "learning_rate",
+      "required": false,
+      "type": "float",
+      "default": 0.0001,
+      "min": 1e-6,
+      "max": 0.1,
+      "description": "Peak AdamW learning rate (1 warm-up epoch, then cosine decay)."
+    },
+    {
+      "id": "weight_decay",
+      "required": false,
+      "type": "float",
+      "default": 0.0001,
+      "min": 0.0,
+      "max": 0.1,
+      "description": "AdamW weight decay."
+    },
+    {
+      "id": "image_size",
+      "required": false,
+      "type": "int",
+      "default": 512,
+      "min": 128,
+      "max": 1024,
+      "description": "Input resolution (pixels). 512 is a good default for DR lesions; 224 is faster."
+    },
+    {
+      "id": "fundus_preprocess",
+      "required": false,
+      "type": "string",
+      "default": "crop",
+      "options": ["none", "crop", "ben_graham"],
+      "description": "crop: remove the black border; ben_graham: crop plus local colour normalisation; none: resize only."
+    },
+    {
+      "id": "freeze_backbone_epochs",
+      "required": false,
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "description": "Train only the classification head for the first N epochs."
+    },
+    {
+      "id": "class_weighting",
+      "required": false,
+      "type": "bool",
+      "default": true,
+      "description": "Weight the loss by inverse class frequency (helps imbalanced DR grades)."
+    },
+    {
+      "id": "label_smoothing",
+      "required": false,
+      "type": "float",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 0.3,
+      "description": "Label smoothing for single-label tasks."
+    },
+    {
+      "id": "early_stopping_patience",
+      "required": false,
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 100,
+      "description": "Stop after this many epochs without validation improvement (0 = off)."
+    },
+    {
+      "id": "val_ratio",
+      "required": false,
+      "type": "float",
+      "default": 0.15,
+      "min": 0.05,
+      "max": 0.5,
+      "description": "Validation fraction, used only if the input has no predefined val split."
+    },
+    {
+      "id": "test_ratio",
+      "required": false,
+      "type": "float",
+      "default": 0.15,
+      "min": 0.0,
+      "max": 0.5,
+      "description": "Test fraction, used only if the input has no predefined split."
+    },
+    {
+      "id": "seed",
+      "required": false,
+      "type": "int",
+      "default": 42,
+      "min": 0,
+      "max": 100000,
+      "description": "Random seed for splitting and training."
+    },
+    {
+      "id": "pretrained",
+      "required": false,
+      "type": "bool",
+      "default": true,
+      "description": "Start from ImageNet-pretrained weights."
+    },
+    {
+      "id": "tta",
+      "required": false,
+      "type": "bool",
+      "default": false,
+      "description": "Horizontal-flip test-time augmentation for the final evaluation."
+    },
+    {
+      "id": "threshold",
+      "required": false,
+      "type": "float",
+      "default": 0.5,
+      "min": 0.01,
+      "max": 0.99,
+      "description": "Decision threshold for multi-label prediction."
+    },
+    {
+      "id": "bootstrap",
+      "required": false,
+      "type": "int",
+      "default": 1000,
+      "min": 0,
+      "max": 10000,
+      "description": "Bootstrap resamples for 95% confidence intervals of the test metrics (0 = off)."
+    },
+    {
+      "id": "gradcam_samples",
+      "required": false,
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 64,
+      "description": "Number of test images rendered with Grad-CAM heat maps (0 = off)."
+    },
+    {
+      "id": "num_workers",
+      "required": false,
+      "type": "int",
+      "default": 4,
+      "min": 0,
+      "max": 32,
+      "description": "Data-loading worker processes."
+    },
+    {
+      "id": "model_path",
+      "required": false,
+      "type": "string",
+      "default": "",
+      "description": "predict mode: checkpoint path relative to the input folder. Empty: the model in the image, or else the only .pth file in the input folder."
+    }
+  ]
+}

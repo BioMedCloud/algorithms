@@ -1,0 +1,52 @@
+:: ---------- Run the script directly (Windows cmd) ----------
+:: DR grading, 5 classes
+python run.py --config "{\"task\": \"dr_grading\", \"epochs\": 30, \"image_size\": 512}" ^
+  --input-dir-path "D:\fundus\APTOS2019" ^
+  --output-dir-path "D:\fundus\APTOS2019_output"
+
+:: Diabetic eye-disease classification (single label, classes from folder names or labels.csv)
+python run.py --config "{\"task\": \"disease_classification\", \"epochs\": 40}" ^
+  --input-dir-path "D:\fundus\disease_dataset" ^
+  --output-dir-path "D:\fundus\disease_output"
+
+:: Multi-label disease classification (labels.csv: image,DR,DME,glaucoma,cataract,...)
+python run.py --config "{\"task\": \"disease_classification\", \"multi_label\": true}" ^
+  --input-dir-path "D:\fundus\odir" ^
+  --output-dir-path "D:\fundus\odir_output"
+
+:: Remove duplicates of APTOS 2019, then train on the folder that gets labels.csv
+python tools\prepare_aptos.py --aptos "D:\fundus\APTOS2019" --idrid "D:\fundus\IDRiD" --out "D:\fundus\aptos_input"
+
+:: Predict / external validation: put model_best.pth into the input folder together with the images
+python run.py --config "{\"mode\": \"predict\"}" ^
+  --input-dir-path "D:\fundus\external_test" ^
+  --output-dir-path "D:\fundus\external_test_output"
+
+
+:: ---------- Docker ----------
+:: Run from the root directory of the repo (in Git Bash or WSL). It builds the base image too.
+./scripts/build_image.sh resnet50 resnet50_docker
+
+:: The image predicts by default, so training needs "mode":"train".
+
+:: --shm-size is needed for multi-process data loading
+docker run --rm --gpus all --shm-size=8g ^
+  --env IS_LOCAL_RUN=true ^
+  --env PAYLOAD="{\"config\":{\"mode\":\"train\",\"task\":\"dr_grading\",\"epochs\":30,\"batch_size\":16,\"image_size\":512}}" ^
+  --mount type=bind,source=D:\fundus\APTOS2019,target=/input ^
+  --mount type=bind,source=D:\fundus\APTOS2019_output,target=/output ^
+  resnet50_docker
+
+docker run --rm --gpus all --shm-size=8g ^
+  --env IS_LOCAL_RUN=true ^
+  --env PAYLOAD="{\"config\":{\"mode\":\"train\",\"task\":\"disease_classification\",\"multi_label\":false,\"epochs\":40}}" ^
+  --mount type=bind,source=D:\fundus\disease_dataset,target=/input ^
+  --mount type=bind,source=D:\fundus\disease_output,target=/output ^
+  resnet50_docker
+
+docker run --rm --gpus all --shm-size=8g ^
+  --env IS_LOCAL_RUN=true ^
+  --env PAYLOAD="{\"config\":{\"mode\":\"predict\"}}" ^
+  --mount type=bind,source=D:\fundus\external_test,target=/input ^
+  --mount type=bind,source=D:\fundus\external_test_output,target=/output ^
+  resnet50_docker

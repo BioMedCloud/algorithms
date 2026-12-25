@@ -1,0 +1,3 @@
+# run.py is started by its first line, which fails in Linux with Windows line endings.
+* text=auto eol=lf
+*.pth binary
