@@ -264,7 +264,7 @@ def save_contact_sheet(ds, prob, names, multi, thr, path, n_images=20):
     rows = int(math.ceil(n / cols))
     sheet = Image.new("RGB", (cols * tile, 40 + rows * (tile + 40)), "white")
     draw, font = ImageDraw.Draw(sheet), ImageFont.load_default(14)
-    draw.text((6, 10), f"First {n} of {len(ds)} images. {NOTICE}", "black", font)
+    draw.text((6, 10), f"First {n} of {len(ds)} images", "black", font)
     for i in range(n):
         x, y = i % cols * tile, 40 + i // cols * (tile + 40)
         sheet.paste(ds.pre(ds.paths[i]).resize((tile, tile)), (x, y))
