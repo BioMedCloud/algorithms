@@ -6,6 +6,7 @@ Available now:
 
 - 2D Gaussian localization, a single-molecule localization microscopy (SMLM) algorithm
 - ResNet-50 for grading diabetic retinopathy in fundus images (`resnet50`)
+- Spleen segmentation in CT images with TotalSegmentator (`spleen_seg`)
 
 INSPR Biplane will be added later.
 
@@ -35,6 +36,10 @@ Only unused files and an unused color map were removed. The computation is kept 
 For research use only. It is not a medical device and must not be used for clinical diagnosis.
 
 The trained weights are not published. To train your own model, download [APTOS 2019](https://www.kaggle.com/c/aptos2019-blindness-detection) and accept its rules, prepare the images with `resnet50/tools/prepare_aptos.py`, and train with the commands in `resnet50/local_run_cmd.txt`. Then put `model_best.pth` into `resnet50/model/` before building the image. See the [README of the algorithm](resnet50/README.md) (in Chinese) for the input formats and outputs.
+
+## Spleen segmentation
+
+For research use only. Not for clinical diagnosis. See the [README of the algorithm](spleen_seg/README.md).
 
 ## Run an algorithm
 
