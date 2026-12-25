@@ -2,7 +2,12 @@
 
 This repo stores the image analysis algorithms of [BioMedCloud](https://github.com/BioMedCloud). Each algorithm is stored in a folder. It is used together with [`batch`](https://github.com/BioMedCloud/batch), which builds the Docker images that run on AWS Batch.
 
-Only 2D Gaussian localization, a single-molecule localization microscopy (SMLM) algorithm, is available now. INSPR Biplane will be added later.
+Available now:
+
+- 2D Gaussian localization, a single-molecule localization microscopy (SMLM) algorithm
+- ResNet-50 for grading diabetic retinopathy in fundus images (`resnet50`)
+
+INSPR Biplane will be added later.
 
 ## Versions of 2D Gaussian localization
 
@@ -24,6 +29,12 @@ Only unused files and an unused color map were removed. The computation is kept 
 
 - The column `LLR` in `coordinates.csv` is incorrect, because of an error in the formula. It is not used to filter the localizations.
 - An input that fits in one batch (at most 2,000 frames) fails in the drift correction step.
+
+## ResNet-50
+
+For research use only. It is not a medical device and must not be used for clinical diagnosis.
+
+The trained weights are not published. To train your own model, download [APTOS 2019](https://www.kaggle.com/c/aptos2019-blindness-detection) and accept its rules, prepare the images with `resnet50/tools/prepare_aptos.py`, and train with the commands in `resnet50/local_run_cmd.txt`. Then put `model_best.pth` into `resnet50/model/` before building the image. See the [README of the algorithm](resnet50/README.md) (in Chinese) for the input formats and outputs.
 
 ## Run an algorithm
 
