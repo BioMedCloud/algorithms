@@ -6,7 +6,6 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import binary_erosion
 
-NOTICE = "For research use only. Not for clinical diagnosis."
 TILE, HEADER = 384, 44
 PREDICTED, REFERENCE = (255, 80, 60), (60, 220, 90)
 
@@ -51,7 +50,7 @@ def save_contact_sheet(tiles, n_total, out_dir):
     cols = min(4, len(tiles))
     sheet = Image.new("RGB", (max(cols * TILE, 2 * TILE), 48 + math.ceil(len(tiles) / cols) * (TILE + HEADER)), "white")
     draw, font = ImageDraw.Draw(sheet), ImageFont.load_default(15)
-    draw.text((6, 4), f"First {len(tiles)} of {n_total} CT images. {NOTICE}", "black", font)
+    draw.text((6, 4), f"First {len(tiles)} of {n_total} CT images", "black", font)
     draw.text((6, 25), "Red: TotalSegmentator", PREDICTED, font)
     draw.text((190, 25), "Green: reference mask, if given", (20, 140, 50), font)
     for i, tile in enumerate(tiles):
