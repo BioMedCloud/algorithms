@@ -204,7 +204,12 @@ def main():
     plt.plot(drift[:, 0])
     plt.plot(drift[:, 1])
     drift_plot_path = out_dir / "drift_plot.png"
+    if len(locations) == 1:
+        print(f"The drift was not corrected: this needs more than {batch_size} frames")
+        plt.title(f"Drift was not corrected (needs more than {batch_size} frames)")
     plt.savefig(drift_plot_path, dpi=300, bbox_inches="tight", pad_inches=0)
+    if len(locations) == 1:
+        plt.title("")  # the preview is drawn on the same figure
     print(f"Saved drift plot to {drift_plot_path}")
 
     progress = 90

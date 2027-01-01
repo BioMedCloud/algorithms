@@ -29,7 +29,7 @@ Only unused files and an unused color map were removed. The computation is kept 
 ### Known limitations of both versions
 
 - The column `LLR` in `coordinates.csv` is incorrect, because of an error in the formula. It is not used to filter the localizations.
-- An input that fits in one batch (at most 2,000 frames) fails in the drift correction step.
+- `two_d_gaussian` does not correct the drift of an input that fits in one batch (at most 2,000 frames), because drift is measured between batches. `two_d_gaussian_benchmark` fails with such an input.
 
 ## ResNet-50
 

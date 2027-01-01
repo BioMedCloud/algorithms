@@ -63,6 +63,13 @@ def drift_correcting(localizations,
     if not prescale is None:
         localizations = [e * prescale for e in localizations]
 
+    # Drift is measured between blocks of frames, so a movie with a single block has nothing to compare.
+    if len(localizations) == 1:
+        if not on_progress_updated is None:
+            on_progress_updated(1)
+        unchanged = np.array(localizations[0])
+        return np.zeros((1, len(image_size))), unchanged if prescale is None else unchanged / prescale
+
     dimension = len(image_size)
     assert dimension in [2, 3]  # 考虑在未来推广到一般维数
     image_size = [e * amplify_factor for e in image_size]
