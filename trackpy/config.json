@@ -1,0 +1,50 @@
+{
+  "id": "trackpy",
+  "params": [
+    {
+      "id": "diameter",
+      "required": false,
+      "type": "int",
+      "default": 11,
+      "min": 3,
+      "max": 101,
+      "description": "Estimated particle diameter in pixels. Must be an odd number; an even value is rounded up."
+    },
+    {
+      "id": "search_range",
+      "required": false,
+      "type": "float",
+      "default": 5.0,
+      "min": 0.5,
+      "max": 100,
+      "description": "Largest distance in pixels that a particle can move between two frames."
+    },
+    {
+      "id": "minmass",
+      "required": false,
+      "type": "float",
+      "default": 1000,
+      "min": 0,
+      "max": 1000000000,
+      "description": "Smallest integrated brightness of a particle; dimmer spots are ignored. Depends on the camera and labelling; 1000 fits the test movie. 0 turns the filter off."
+    },
+    {
+      "id": "memory",
+      "required": false,
+      "type": "int",
+      "default": 3,
+      "min": 0,
+      "max": 100,
+      "description": "Number of frames a particle can disappear and still keep its track."
+    },
+    {
+      "id": "min_track_length",
+      "required": false,
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 100000,
+      "description": "Tracks with fewer frames than this are removed."
+    }
+  ]
+}
