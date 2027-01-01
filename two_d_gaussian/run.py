@@ -195,12 +195,17 @@ def main():
 
     # Drift correction
     locations = [r["localizations"].copy() for r in all_results]
-    drift, localizations = drift_correcting(
-        locations,
-        imgsz,
-        gradian_descent_iterations=50,
-        gradian_descent_learning_rate=0.001,
-    )
+    # drift_method 0: pairwise gradient descent (default, unchanged); 1: FFT redundant cross-correlation
+    if int(config.get("drift_method", 0)) == 1:
+        from drift_rcc import drift_correcting_rcc
+        drift, localizations = drift_correcting_rcc(locations, imgsz, rmax_px=0.3)
+    else:
+        drift, localizations = drift_correcting(
+            locations,
+            imgsz,
+            gradian_descent_iterations=50,
+            gradian_descent_learning_rate=0.001,
+        )
     plt.plot(drift[:, 0])
     plt.plot(drift[:, 1])
     drift_plot_path = out_dir / "drift_plot.png"
