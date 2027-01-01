@@ -13,6 +13,28 @@ import numpy as np
 from smlm_localize import *
 
 
+BYTES_PER_PIXEL = 48  # 36 B of detection fields + input copies and headroom, measured on 256x256 and 512x512 frames
+
+
+def container_memory_bytes():
+    """cgroup v2/v1 memory limit of the container, else the physical memory."""
+    for f in ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"):
+        try:
+            v = Path(f).read_text().strip()
+            if v.isdigit() and int(v) < 1 << 60:
+                return int(v)
+        except OSError:
+            pass
+    return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+
+
+def choose_batch_size(requested, h, w, max_batch=2000, min_batch=100, budget_fraction=0.6):
+    if requested > 0:
+        return requested
+    budget = float(os.environ.get("FRAME_BATCH_MEMORY_BYTES", 0)) or budget_fraction * container_memory_bytes()
+    return int(max(min_batch, min(max_batch, budget // (BYTES_PER_PIXEL * h * w))))
+
+
 def main():
     # There's no need for allowing abbreviation, for now.
     parser = argparse.ArgumentParser(allow_abbrev=False)
@@ -149,6 +171,12 @@ def main():
         )
     except Exception as e:
         print(f"Failed to report progress: {e}")
+
+    # Choose the frame batch from the frame size and the container memory limit, instead of a fixed 2000.
+    # The detection step keeps about 36 bytes per pixel per frame in Taichi fields (cropsubregion_2d.py), so the
+    # batch is capped at budget / (BYTES_PER_PIXEL * h * w). frame_batch_size > 0 in the config overrides it.
+    batch_size = choose_batch_size(int(config.get("frame_batch_size", 0)), h, w)
+    print(f"Frame batch size: {batch_size}", flush=True)
 
     all_sub = crop_subregion(
         stream,
